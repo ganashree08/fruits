@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Flex System Overview</title>
+<style>
+
+body{
+  font-family: Arial, sans-serif;
+  background:#111;
+  color:#fff;
+  text-align:center;
+}
+
+h1{
+  margin:30px 0;
+}
+
+.section{
+  margin:40px 0;
+}
+
+.container{
+  display:flex;
+  width:200px;
+  height:200px;
+  border:3px solid #555;
+  background:#ddd;
+  margin:20px;
+  flex-wrap:wrap;
+}
+
+.box{
+  width:40px;
+  height:40px;
+  background:#000;
+  margin:5px;
+}
+
+.grid{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+}
+
+/* JUSTIFY CONTENT */
+.jc-start{ justify-content:flex-start; }
+.jc-center{ justify-content:center; }
+.jc-end{ justify-content:flex-end; }
+.jc-around{ justify-content:space-around; }
+.jc-between{ justify-content:space-between; }
+.jc-evenly{ justify-content:space-evenly; }
+
+/* ALIGN ITEMS */
+.ai-start{ align-items:flex-start; }
+.ai-center{ align-items:center; }
+.ai-end{ align-items:flex-end; }
+.ai-stretch{ align-items:stretch; }
+
+/* ALIGN CONTENT (needs wrap) */
+.ac-start{ align-content:flex-start; }
+.ac-center{ align-content:center; }
+.ac-end{ align-content:flex-end; }
+.ac-around{ align-content:space-around; }
+.ac-between{ align-content:space-between; }
+.ac-evenly{ align-content:space-evenly; }
+
+.label{
+  margin-top:10px;
+  font-size:14px;
+  color:#fff;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>Flex System Overview</h1>
+
+<!-- JUSTIFY CONTENT -->
+<div class="section">
+<h2>Justify-Content</h2>
+<div class="grid">
+
+<div>
+<div class="container jc-start">
+  <div class="box"></div><div class="box"></div><div class="box"></div>
+</div>
+<div class="label">Start</div>
+</div>
+
+<div>
+<div class="container jc-center">
+  <div class="box"></div><div class="box"></div><div class="box"></div>
+</div>
+<div class="label">Center</div>
+</div>
+
+<div>
+<div class="container jc-end">
+  <div class="box"></div><div class="box"></div><div class="box"></div>
+</div>
+<div class="label">End</div>
+</div>
+
+<div>
+<div class="container jc-around">
+  <div class="box"></div><div class="box"></div><div class="box"></div>
+</div>
+<div class="label">Space-Around</div>
+</div>
+
+<div>
+<div class="container jc-between">
+  <div class="box"></div><div class="box"></div><div class="box"></div>
+</div>
+<div class="label">Space-Between</div>
+</div>
+
+<div>
+<div class="container jc-evenly">
+  <div class="box"></div><div class="box"></div><div class="box"></div>
+</div>
+<div class="label">Space-Evenly</div>
+</div>
+
+</div>
+</div>
+
+<!-- ALIGN ITEMS -->
+<div class="section">
+<h2>Align-Items</h2>
+<div class="grid">
+
+<div>
+<div class="container ai-start">
+  <div class="box"></div><div class="box"></div><div class="box"></div>
+</div>
+<div class="label">Start</div>
+</div>
+
+<div>
+<div class="container ai-center">
+  <div class="box"></div><div class="box"></div><div class="box"></div>
+</div>
+<div class="label">Center</div>
+</div>
+
+<div>
+<div class="container ai-end">
+  <div class="box"></div><div class="box"></div><div class="box"></div>
+</div>
+<div class="label">End</div>
+</div>
+
+<div>
+<div class="container ai-stretch">
+  <div class="box"></div><div class="box"></div><div class="box"></div>
+</div>
+<div class="label">Stretch</div>
+</div>
+
+</div>
+</div>
+
+<!-- ALIGN CONTENT -->
+<div class="section">
+<h2>Align-Content</h2>
+<div class="grid">
+
+<div>
+<div class="container ac-start">
+  <div class="box"></div><div class="box"></div><div class="box"></div>
+  <div class="box"></div><div class="box"></div><div class="box"></div>
+</div>
+<div class="label">Start</div>
+</div>
+
+<div>
+<div class="container ac-center">
+  <div class="box"></div><div class="box"></div><div class="box"></div>
+  <div class="box"></div><div class="box"></div><div class="box"></div>
+</div>
+<div class="label">Center</div>
+</div>
+
+<div>
+<div class="container ac-end">
+  <div class="box"></div><div class="box"></div><div class="box"></div>
+  <div class="box"></div><div class="box"></div><div class="box"></div>
+</div>
+<div class="label">End</div>
+</div>
+
+<div>
+<div class="container ac-around">
+  <div class="box"></div><div class="box"></div><div class="box"></div>
+  <div class="box"></div><div class="box"></div><div class="box"></div>
+</div>
+<div class="label">Space-Around</div>
+</div>
+
+<div>
+<div class="container ac-between">
+  <div class="box"></div><div class="box"></div><div class="box"></div>
+  <div class="box"></div><div class="box"></div><div class="box"></div>
+</div>
+<div class="label">Space-Between</div>
+</div>
+
+<div>
+<div class="container ac-evenly">
+  <div class="box"></div><div class="box"></div><div class="box"></div>
+  <div class="box"></div><div class="box"></div><div class="box"></div>
+</div>
+<div class="label">Space-Evenly</div>
+</div>
+
+</div>
+</div>
+
+</body>
+</html>

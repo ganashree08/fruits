@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Karnataka Fruit Shop</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to right, #d4fc79, #96e6a1);
+}
+
+/* HEADER */
+header {
+    background: #1b5e20;
+    color: white;
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h2 {
+    margin: 0;
+}
+
+.cart-count {
+    background: orange;
+    padding: 5px 10px;
+    border-radius: 20px;
+}
+
+/* LOGIN */
+.login-box {
+    text-align: center;
+    margin-top: 120px;
+}
+
+input {
+    padding: 8px;
+    margin: 5px;
+}
+
+button {
+    padding: 7px 12px;
+    border: none;
+    border-radius: 5px;
+    background: orange;
+    color: white;
+    cursor: pointer;
+}
+
+button:hover {
+    background: darkorange;
+}
+
+.logout {
+    background: red;
+}
+
+/* FRUITS GRID */
+.container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    padding: 20px;
+}
+
+.fruit-card {
+    background: white;
+    padding: 15px;
+    border-radius: 12px;
+    box-shadow: 0px 4px 10px rgba(0,0,0,0.2);
+    text-align: center;
+}
+
+.fruit-card img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.cart-section {
+    background: white;
+    margin: 20px;
+    padding: 15px;
+    border-radius: 12px;
+    box-shadow: 0px 4px 10px rgba(0,0,0,0.2);
+}
+
+.remove-btn {
+    background: crimson;
+    margin-left: 10px;
+}
+
+.clear-btn {
+    background: black;
+    margin-top: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN PAGE -->
+<div id="loginPage" class="login-box">
+    <h2>Login to Karnataka Fruit Shop</h2>
+    <input type="text" id="username" placeholder="Username"><br>
+    <input type="password" id="password" placeholder="Password"><br>
+    <button onclick="login()">Login</button>
+    <p id="error" style="color:red;"></p>
+</div>
+
+<!-- SHOP PAGE -->
+<div id="shopPage" style="display:none;">
+
+<header>
+    <h2>🍉 Karnataka Fruit Shop</h2>
+    <div>
+        🛒 <span class="cart-count" id="cartCount">0</span>
+        <button class="logout" onclick="logout()">Logout</button>
+    </div>
+</header>
+
+<div class="container" id="fruitContainer"></div>
+
+<div class="cart-section">
+    <h3>Shopping Cart</h3>
+    <div id="cartItems"></div>
+    <hr>
+    <strong>Total: ₹<span id="totalAmount">0</span></strong><br>
+    <button class="clear-btn" onclick="clearCart()">Clear Cart</button>
+</div>
+
+</div>
+
+<script>
+const validUser = "admin";
+const validPass = "12345";
+
+function login() {
+    const user = document.getElementById("username").value;
+    const pass = document.getElementById("password").value;
+
+    if(user === validUser && pass === validPass){
+        document.getElementById("loginPage").style.display="none";
+        document.getElementById("shopPage").style.display="block";
+    } else {
+        document.getElementById("error").innerText="Invalid Username or Password";
+    }
+}
+
+function logout(){
+    location.reload();
+}
+
+const fruits = [
+    { name: "Banana", price: 30, img: "https://upload.wikimedia.org/wikipedia/commons/8/8a/Banana-Single.jpg" },
+    { name: "Mango", price: 80, img: "https://upload.wikimedia.org/wikipedia/commons/9/90/Hapus_Mango.jpg" },
+    { name: "Papaya", price: 50, img: "https://healthjade.com/wp-content/uploads/2017/12/Papaya.jpg" },
+    { name: "Guava", price: 40, img: "https://upload.wikimedia.org/wikipedia/commons/0/02/Guava_ID.jpg" },
+    { name: "Jackfruit", price: 100, img: "https://th.bing.com/th/id/OIP.fmCC8PZF8Xb5mHlnTTPnlQHaE8?w=279&h=186&c=7&r=0&o=7&cb=defcache2&dpr=1.5&pid=1.7&rm=3&defcache=1" },
+    { name: "Pomegranate", price: 120, img: "https://static.vecteezy.com/system/resources/previews/002/158/926/original/top-view-of-pomegranate-fruit-free-photo.jpg" },
+    { name: "Lychee", price: 160, img: "https://www.tastingtable.com/img/gallery/how-to-eat-lychee-for-the-uninitiated/l-intro-1682666396.jpg" },
+    { name: "Pear", price: 140, img: "https://gardenerspath.com/wp-content/uploads/2020/10/Pears-Growing-in-the-Garden-Ready-to-Harvest-Hero.jpg" },
+    { name: "Plum", price: 170, img: "https://images.ctfassets.net/3s5io6mnxfqz/7sSxQtLd1GyJG5BzSzEmAM/aeae6aea4f279be19cca97331ad84ac5/AdobeStock_279894808.jpeg" },
+    { name: "Cherry", price: 250, img: "https://upload.wikimedia.org/wikipedia/commons/b/bb/Cherry_Stella444.jpg" },
+    { name: "Fig (Anjeer)", price: 190, img: "https://www.thespruceeats.com/thmb/op2lGDhINvZegugBqfdckMDfIUw=/4592x3056/filters:no_upscale():max_bytes(150000):strip_icc()/AdriaticFig-4958994196_07ff085cfc_o-58a3c8343df78c475890429d.jpg" },
+    { name: "Avocado", price: 210, img: "https://insanelygoodrecipes.com/wp-content/uploads/2023/01/Riped-Avocados-1024x1024.jpg" }]
+
+let cart = [];
+let total = 0;
+
+const container = document.getElementById("fruitContainer");
+
+fruits.forEach((fruit, index) => {
+    const div = document.createElement("div");
+    div.className = "fruit-card";
+    div.innerHTML = `
+        <img src="${fruit.img}">
+        <h3>${fruit.name}</h3>
+        <p>₹${fruit.price} per kg</p>
+        <input type="number" id="qty${index}" value="1" min="1"><br><br>
+        <button onclick="addToCart(${index})">Add to Cart</button>
+    `;
+    container.appendChild(div);
+});
+
+function addToCart(index){
+    const qty = parseInt(document.getElementById("qty"+index).value);
+    const fruit = fruits[index];
+    const itemTotal = fruit.price * qty;
+
+    cart.push({name: fruit.name, qty: qty, price: itemTotal});
+    total += itemTotal;
+
+    updateCart();
+}
+
+function removeItem(i){
+    total -= cart[i].price;
+    cart.splice(i,1);
+    updateCart();
+}
+
+function clearCart(){
+    cart = [];
+    total = 0;
+    updateCart();
+}
+
+function updateCart(){
+    const cartItemsDiv = document.getElementById("cartItems");
+    cartItemsDiv.innerHTML="";
+
+    cart.forEach((item,i)=>{
+        cartItemsDiv.innerHTML += `
+        <div>
+        ${item.name} (${item.qty}kg) - ₹${item.price}
+        <button class="remove-btn" onclick="removeItem(${i})">Remove</button>
+        </div>
+        `;
+    });
+
+    document.getElementById("totalAmount").innerText = total;
+    document.getElementById("cartCount").innerText = cart.length;
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,13 @@
+.anime-card img{
+    height:100%;
+    width:100%;
+    object-fit:cover;
+    filter:grayscale(1);
+    transition:0.4s ease
+}
+.anime-card:hover{
+    flex:4;
+}
+.anime-card:hover img{
+    filter:grayscale(0)
+}
